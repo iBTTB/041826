@@ -1,0 +1,112 @@
+{
+  "title": "A little something for you",
+  "start": "stepi92ybm",
+  "nodes": {
+    "stepi92ybm": {
+      "type": "question",
+      "question": "Mahal mo pa ba ako?",
+      "choices": [
+        {
+          "label": "Yes baby",
+          "next": "stepu2ggvl"
+        },
+        {
+          "label": "Oo, tagalog lang",
+          "next": "stepu2ggvl"
+        }
+      ]
+    },
+    "stepu2ggvl": {
+      "type": "question",
+      "question": "Weh?",
+      "choices": [
+        {
+          "label": "Mahal nganiii 😒",
+          "next": "step20xtdr"
+        },
+        {
+          "label": "Inaaway mo naman ako 😣",
+          "next": "step93zc6u"
+        }
+      ]
+    },
+    "step20xtdr": {
+      "type": "question",
+      "question": "UHM!!!",
+      "choices": [
+        {
+          "label": "Sanaol d ako mahal!",
+          "next": "stepl34kni"
+        },
+        {
+          "label": "UH is M!!",
+          "next": "stepl34kni"
+        }
+      ]
+    },
+    "step93zc6u": {
+      "type": "question",
+      "question": "Kailan tayo magbabati?",
+      "choices": [
+        {
+          "label": "Masama pa loob ko 🙄",
+          "next": "stepl34kni"
+        },
+        {
+          "label": "Hmmmmm 🤔",
+          "next": "stepl34kni"
+        }
+      ]
+    },
+    "step0ryy3r": {
+      "type": "question",
+      "question": "Okay baby. I love you 😘",
+      "choices": [
+        {
+          "label": "I love you too baby 😘",
+          "next": "step6l1f6h"
+        },
+        {
+          "label": "UHM!",
+          "next": "step20xtdr"
+        }
+      ]
+    },
+    "stepl34kni": {
+      "type": "question",
+      "question": "Aba! D mo na pala ako mahal 😭",
+      "choices": [
+        {
+          "label": "Mahal po!",
+          "next": "step0ryy3r"
+        },
+        {
+          "label": "Hindi kita hindi mahal 😝",
+          "next": "step0ryy3r"
+        }
+      ]
+    },
+    "step6l1f6h": {
+      "type": "question",
+      "question": "Okay baby. Sorry na po ne 😣",
+      "choices": [
+        {
+          "label": "Hmp!!! 🙄",
+          "next": "stepl34kni"
+        },
+        {
+          "label": "Okay po babyy",
+          "next": "stepv3cxew"
+        }
+      ]
+    },
+    "stepv3cxew": {
+      "type": "ending",
+      "message": "Babyyyy, sorry na. Magbati na tayo po. Namimiss ko na ikaw my babyyy 😔 Sorry baby if ganun man naging sagutan natin nung ni-raise mo concern mo. D ko rin baby alam why pero naging distant ako sa pagpaparamdam sa social media lately. Ang presence ko nalang is yung pag magrestory ako ng pictures natin. Pero ibabalik ko baby yung pagiging interactive ko sayo po neee. Sorry ulit babyy. Eto nalang muna December flowers mo hehe💐\n\nI love you so much my baby ❤️",
+      "music": "music.mp3",
+      "musicStart": 53,
+      "musicEnd": 93,
+      "fadeOut": 3
+    }
+  }
+}

@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A little something for you</title>
+<style>
+:root{--ink:#4c303c;--rose:#a85d75;--paper:#fff8f7;--line:#f0dadd}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px;background:radial-gradient(circle at 15% 10%,#f9e2e6,transparent 38%),linear-gradient(135deg,#fff8f7,#f8e9ed);color:var(--ink);font-family:Georgia,'Times New Roman',serif}
+main{width:min(680px,100%);text-align:center;padding:clamp(28px,6vw,62px);background:#fffdfcdd;border:1px solid #fff;border-radius:28px;box-shadow:0 24px 70px #81495c18}
+.kicker{font:600 11px/1.4 system-ui;letter-spacing:.22em;text-transform:uppercase;color:#a56b7d}
+h1{font-size:clamp(30px,6vw,48px);font-weight:400;line-height:1.15;margin:18px 0 30px}
+.choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+button{font:600 15px system-ui;color:#fff;background:var(--rose);border:0;border-radius:14px;padding:17px 16px;cursor:pointer;box-shadow:0 8px 20px #a85d7528;transition:transform .18s,background .18s}
+button:nth-child(2){background:#765766}button:hover{transform:translateY(-3px);background:#87465e}
+.note{margin-top:28px;color:#ad8b96;font:12px system-ui}
+.fade{animation:fade .35s ease}@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media(max-width:480px){.choices{grid-template-columns:1fr}}
+</style></head><body><main class="fade"><div class="kicker">A little moment, just for you</div><h1 id="question">Loading…</h1><div class="choices" id="choices"></div><div class="note" id="note">Choose whichever feels right.</div><audio id="music" preload="auto"></audio></main>
+<script>
+(async()=>{
+ const el=id=>document.getElementById(id); let data;
+ try { const r=await fetch('./config.json',{cache:'no-store'}); if(!r.ok) throw Error(); data=await r.json(); }
+ catch(e){el('question').textContent='This experience is not set up yet.';el('note').textContent='Please make sure config.json is beside index.html.';return;}
+ document.title=data.title||'A little something for you';
+ function show(id){
+  const node=data.nodes[id]; if(!node){el('question').textContent='This path is missing.';el('choices').innerHTML='';return;}
+  const main=document.querySelector('main'); main.classList.remove('fade'); void main.offsetWidth; main.classList.add('fade');
+  el('question').textContent=node.type==='ending'?'💗':node.question||'';
+  el('choices').innerHTML='';
+  if(node.type==='ending'){
+   el('question').textContent=node.message||'Thank you for being here.';
+   el('note').textContent=''; if(node.music){
+    const a=el('music'); a.pause(); a.src=node.music; a.currentTime=0;
+    const start=Math.max(0,Number(node.musicStart)||0);
+    const requestedEnd=Math.max(0,Number(node.musicEnd)||0);
+    const fade=Math.max(0,Number(node.fadeOut)||0);
+    let endAt=0, fadeTimer=null, stopTimer=null;
+    const begin=()=>{
+      endAt=requestedEnd>start?requestedEnd:(Number.isFinite(a.duration)?a.duration:0);
+      a.currentTime=Math.min(start,Math.max(0,(a.duration||start)-0.05));
+      a.volume=1;
+      if(fadeTimer)clearInterval(fadeTimer); if(stopTimer)clearTimeout(stopTimer);
+      if(endAt>start){
+        const fadeStart=Math.max(start,endAt-fade);
+        const check=()=>{
+          const remaining=endAt-a.currentTime;
+          if(fade>0 && a.currentTime>=fadeStart) a.volume=Math.max(0,Math.min(1,remaining/fade));
+          if(a.currentTime>=endAt || remaining<=0.03){a.pause();a.volume=1;if(fadeTimer)clearInterval(fadeTimer);}
+        };
+        fadeTimer=setInterval(check,50);
+        stopTimer=setTimeout(()=>{a.pause();a.volume=1;if(fadeTimer)clearInterval(fadeTimer)},Math.max(0,(endAt-a.currentTime)*1000+150));
+      }
+      a.play().catch(()=>{el('note').textContent='Tap anywhere to start the music.';});
+    };
+    a.addEventListener('loadedmetadata',begin,{once:true});
+    a.load();
+    document.body.addEventListener('click',()=>{if(a.paused && a.currentTime===0)begin()},{once:true});
+   }
+   const b=document.createElement('button');b.textContent='Start again';b.onclick=()=>{el('music').pause();el('music').currentTime=0;show(data.start)};el('choices').append(b);return;
+  }
+  el('note').textContent='Choose whichever feels right.';
+  (node.choices||[]).forEach(c=>{const b=document.createElement('button');b.textContent=c.label;b.onclick=()=>show(c.next);el('choices').append(b)});
+ }
+ show(data.start);
+})();
+</script></body></html>
